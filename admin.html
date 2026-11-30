@@ -92,7 +92,7 @@ h3.st{font-size:14px;letter-spacing:.4px;text-transform:uppercase;margin:24px 0 
         <div><label for="pbrand">Company</label>
           <select id="pbrand" required><option value="">Select a company</option></select></div>
         <div><label for="pcat">Category</label>
-          <select id="pcat" required><option value="">Select a company first</option></select></div>
+          <input id="pcat" list="pcatl" required maxlength="60" placeholder="Type a category, e.g. Cameras" autocomplete="off"><datalist id="pcatl"></datalist></div>
       </div>
       <div class="row">
         <div><label for="pimg">Photo</label><input id="pimg" type="file" accept="image/*"></div>
@@ -101,8 +101,7 @@ h3.st{font-size:14px;letter-spacing:.4px;text-transform:uppercase;margin:24px 0 
       <div><label for="pcmp">Old price (optional, shows Sale)</label><input id="pcmp" type="number" min="0"></div></div>
       <label style="display:flex;align-items:center;font-weight:600"><input id="pnew" type="checkbox"> Mark as New</label>
       <img id="preview" alt="">
-      <label>Related products <span style="font-weight:400;color:var(--muted)">(optional: when a customer adds this product, we offer these, for example a DVR or cable for a camera)</span></label>
-      <div id="prel"></div>
+
       <label for="pdesc">Short description</label>
       <textarea id="pdesc"></textarea>
       <button class="primary" type="submit" style="max-width:220px">Add product</button>
@@ -289,7 +288,7 @@ function relPicker(host, selected, excludeId) {
   q.addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });   // Enter in the search box must not submit the form
   draw(); return () => [...sel];
 }
-const initAddRel = keep => { getRel = relPicker($("prel"), keep || [], null); };
+const initAddRel = () => {};
 $("relcancel").onclick = () => $("reldlg").close();
 $("relsave").onclick = async () => {
   try { await updateDoc(doc(db, "products", relEditId), { related: relGetEdit() }); $("reldlg").close(); loadProducts(); }
@@ -654,11 +653,8 @@ function fillCompanySelect() {
 }
 // the category list of the product form only shows the categories of the chosen company
 function fillCategoryList() {
-  const co = $("pbrand").value, sel = $("pcat"), cur = sel.value;
-  const list = categoryList.filter(k => cLower(k.brand) === cLower(co));
-  sel.innerHTML = (!co ? '<option value="">Select a company first</option>' : list.length ? '<option value="">Select a category</option>' : '<option value="">No categories for this company yet - add one in Categories</option>')
-    + list.map(k => `<option>${esc(k.name)}</option>`).join("");
-  if (cur && list.some(k => k.name === cur)) sel.value = cur;
+  const co = $("pbrand").value, list = categoryList.filter(k => !co || cLower(k.brand) === cLower(co));
+  $("pcatl").innerHTML = [...new Set(list.map(k => k.name))].map(n => `<option value="${esc(n)}">`).join("");
 }
 $("pbrand").addEventListener("change", fillCategoryList);
 
@@ -805,7 +801,7 @@ $("klist").addEventListener("click", async e => {
 $("pf").addEventListener("submit", async e => {
   e.preventDefault();
   if (!$("pbrand").value) { show("Pick a company first. Add one in the Companies section if it is missing.", "err"); return; }
-  if (!$("pcat").value) { show("Pick a category. Add one for this company in the Categories section if it is missing.", "err"); return; }
+  if (!$("pcat").value) { show("Type a category for this product.", "err"); return; }
   const btn = e.target.querySelector("button.primary");
   btn.disabled = true;
   try {
@@ -818,7 +814,6 @@ $("pf").addEventListener("submit", async e => {
       comparePrice: Number($("pcmp").value) || 0,
       isNew: $("pnew").checked,
       description: $("pdesc").value.trim(),
-      related: getRel(),
       image: imageData,
       createdAt: serverTimestamp(),
       createdBy: auth.currentUser.uid
