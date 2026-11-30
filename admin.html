@@ -159,45 +159,45 @@ h3.st{font-size:14px;letter-spacing:.4px;text-transform:uppercase;margin:24px 0 
   </div>
 
   <div class="box" id="pkbox"><h2>Add package</h2>
-    <p class="sub" style="margin-top:0">Just tap your choices. The checklist fills itself with the usual quantities. Pick a product for each line, add charges, and save.</p>
+    <p class="sub" style="margin-top:0">Tap your choices, type price and pieces for the parts you need, add installation or survey charges, and save.</p>
     <form id="pkf" class="wide">
-      <h3 class="st">1. Company, type, channels and resolution</h3>
-      <label>Company (brand), pick first</label>
+      <h3 class="st">1. Product name, type, channels and resolution</h3>
+      <label>Product name (company)</label>
       <div class="chipset" id="pkbrands" data-g="brand"></div>
       <label>Camera type</label>
       <div class="chipset" data-g="type"><button class="sm" type="button" data-v="analog">Analog (DVR)</button><button class="sm" type="button" data-v="ip">IP (NVR)</button></div>
       <label>Channels (recorder size)</label>
       <div class="chipset" data-g="ch"><button class="sm" type="button" data-v="4">4</button><button class="sm" type="button" data-v="8">8</button><button class="sm" type="button" data-v="16">16</button><button class="sm" type="button" data-v="32">32</button></div>
       <label>Camera resolution</label>
-      <div class="chipset" data-g="mp"><button class="sm" type="button" data-v="1">1 MP</button><button class="sm" type="button" data-v="2">2 MP</button><button class="sm" type="button" data-v="3">3 MP</button><button class="sm" type="button" data-v="4">4 MP</button><button class="sm" type="button" data-v="5">5 MP</button><button class="sm" type="button" data-v="6">6 MP</button><button class="sm" type="button" data-v="8">8 MP</button></div>
+      <div class="chipset" data-g="mp"><button class="sm" type="button" data-v="2">2 MP</button><button class="sm" type="button" data-v="4">4 MP</button><button class="sm" type="button" data-v="5">5 MP</button><button class="sm" type="button" data-v="8">8 MP</button></div>
 
-      <label>Or use a quick start</label>
+      <div hidden><label>Or use a quick start</label>
       <div class="chipset" id="pkqs">
         <button class="sm" type="button" data-qs="analog|4">Analog 4 ch</button><button class="sm" type="button" data-qs="analog|8">Analog 8 ch</button><button class="sm" type="button" data-qs="analog|16">Analog 16 ch</button><button class="sm" type="button" data-qs="analog|32">Analog 32 ch</button>
         <button class="sm" type="button" data-qs="ip|4">IP 4 ch</button><button class="sm" type="button" data-qs="ip|8">IP 8 ch</button><button class="sm" type="button" data-qs="ip|16">IP 16 ch</button><button class="sm" type="button" data-qs="ip|32">IP 32 ch</button>
         <button class="sm" type="button" data-qs="survey">Survey only</button><button class="sm" type="button" data-qs="install">Installation only</button>
-      </div>
+      </div></div>
 
-      <h3 class="st">2. Items checklist</h3>
+      <div hidden><h3 class="st">Items checklist</h3>
       <p class="sub" style="margin:0 0 8px">Quantities are suggestions for the chosen channels. Change them if your site needs more or less. Lines left on "Choose product" are skipped. Products must be added in the Products tab first.</p>
-      <div id="pkslots"></div>
-      <h4 class="st" style="margin:16px 0 4px">Ready parts: type price and pieces yourself</h4>
-      <p class="sub" style="margin:0 0 8px">Power supply, hard disk, connectors and wire. Price and pieces are empty. Fill only the lines you need, the rest are skipped.</p>
+      <div id="pkslots"></div></div>
+      <h3 class="st">2. Wire, hard disk, connectors and power supply</h3>
+      <p class="sub" style="margin:0 0 8px">Type price and pieces for the parts you need. Lines left empty are skipped.</p>
       <div id="pkparts"></div>
-      <details id="pkmore" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Add any other product</summary>
+      <details hidden id="pkmore" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Add any other product</summary>
         <input id="pkq" type="search" placeholder="Search products..." autocomplete="off" aria-label="Search products to add" style="margin-top:8px">
         <div id="pklist" class="pk-list"></div>
       </details>
 
-      <h3 class="st">3. Charges (optional)</h3>
+      <h3 class="st">3. Installation and survey charges</h3>
       <div class="row">
         <div><label for="pkinst">Installation and labour charges (Rs.)</label><input id="pkinst" type="number" min="0" step="1" placeholder="Leave empty if not included"></div>
         <div><label for="pksurv">Site survey charges (Rs.)</label><input id="pksurv" type="number" min="0" step="1" placeholder="Leave empty if not included"></div>
       </div>
-      <label style="display:flex;align-items:center;font-weight:600"><input id="pksfree" type="checkbox"> Site survey is free with this package</label>
+      <div hidden><label style="display:flex;align-items:center;font-weight:600"><input id="pksfree" type="checkbox"> Site survey is free with this package</label>
       <label>Other charges or items not in the catalog <span style="font-weight:400;color:var(--muted)">(for example: Extra 50m cable, Mounting pipe)</span></label>
       <div id="pkcust"></div>
-      <button class="sm" id="pkaddc" type="button" style="margin-top:6px">+ Add another charge</button>
+      <button class="sm" id="pkaddc" type="button" style="margin-top:6px">+ Add another charge</button></div>
 
       <h3 class="st">4. Name, price and photo</h3>
       <div class="row">
@@ -207,7 +207,7 @@ h3.st{font-size:14px;letter-spacing:.4px;text-transform:uppercase;margin:24px 0 
       <p class="sub" id="pksum" style="margin:6px 0 0">Nothing picked yet.</p>
       <div class="row" style="margin-top:14px">
         <div><label for="pkimg">Photo (optional). Empty = the CCTV PITS package picture is used</label><input id="pkimg" type="file" accept="image/*"></div>
-        <div><label for="pkdesc">Short description (optional)</label><input id="pkdesc"></div>
+        <div hidden><label for="pkdesc">Short description (optional)</label><input id="pkdesc"></div>
       </div>
       <label style="display:flex;align-items:center;font-weight:600"><input id="pknew" type="checkbox"> Mark as New</label>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px">
@@ -390,8 +390,6 @@ const pkPQ = () => {
   const br = pkS.brand ? pkS.brand + " " : "", a = pkS.type === "analog", ip = pkS.type === "ip", ty = a ? " (Analog)" : ip ? " (IP)" : "";
   const rec = a ? "DVR" : ip ? "NVR" : "DVR / NVR";
   return [
-    ["DVR / NVR recorder", [2, 4, 8, 16, 32].map(c => ["rec" + c, c + " Channel", br + rec + ty + " " + c + " Channel"])],
-    ["Cameras (pick the MP on each line)", ["Dome", "Bullet", "PTZ", "Wireless"].map(t => ["cam" + t, t + " camera", br + t + " camera" + ty, "mp"])],
     ["Wire / cable", ["Siamese cable 3+1 coil", "Siamese cable 2+1 coil", "RG59 coaxial coil", "CAT6 cable coil", "CAT5e cable coil", "Power wire coil"].map(n => ["w" + n, n, n])],
     ["Hard disk / SSD", ["500 GB", "1 TB", "2 TB", "4 TB", "8 TB"].map(n => ["h" + n, n, "Hard disk " + n, "ty"])],
     ["Connectors", ["BNC connector", "DC connector", "BNC & DC connector set", "RJ45 connector"].map(n => ["c" + n, n, n])],
@@ -490,7 +488,7 @@ $("pkcancel").addEventListener("click", () => { pkReset(); pkshow("", ""); });
 $("pkf").addEventListener("submit", async e => {
   e.preventDefault();
   const map = pkMap(), serv = pkServices();
-  if (!map.size && !serv.length) return pkshow("Pick at least one product, or add a charge (for example Site survey).", "err");
+  if (!map.size && !serv.length) return pkshow("Add at least one part (price and pieces) or an installation or survey charge.", "err");
   const price = Number($("pkprice").value), total = pkItemsTotal() + serv.reduce((t, x) => t + x[1], 0);
   if (!(price > 0)) return pkshow("Enter the package price.", "err");
   const cam = slotSt.cam && pById(slotSt.cam.id), btn = $("pksubmit"); btn.disabled = true;
