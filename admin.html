@@ -488,7 +488,6 @@ $("pkcancel").addEventListener("click", () => { pkReset(); pkshow("", ""); });
 $("pkf").addEventListener("submit", async e => {
   e.preventDefault();
   const map = pkMap(), serv = pkServices();
-  if (!map.size && !serv.length) return pkshow("Add at least one part (price and pieces) or an installation or survey charge.", "err");
   const price = Number($("pkprice").value), total = pkItemsTotal() + serv.reduce((t, x) => t + x[1], 0);
   if (!(price > 0)) return pkshow("Enter the package price.", "err");
   const cam = slotSt.cam && pById(slotSt.cam.id), btn = $("pksubmit"); btn.disabled = true;

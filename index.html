@@ -362,7 +362,7 @@ let pkT = "", pkC = "", pkM = "";
 const pkgItems = p => (p.items || []).map(t => { const [id, q] = String(t).split("|"), r = byId.get(id); return r ? { r, q: Math.max(1, Number(q) || 1) } : null; }).filter(Boolean);
 const incHtml = (p, max) => { const it = pkgItems(p), sv = pkServ(p), rows = it.map(x => x.q + ' &times; ' + esc(x.r.name)).concat(sv.map(x => esc(x.l) + (x.a ? "" : " (free)"))); return rows.length ? '<ul class="inc">' + rows.slice(0, max).map(r => '<li>' + r + '</li>').join("") + (rows.length > max ? '<li>and ' + (rows.length - max) + ' more</li>' : "") + '</ul>' : ""; };
 const pkgText = p => pkgItems(p).map(x => x.q + " x " + x.r.name).concat(pkServ(p).map(x => x.l + (x.a ? "" : " (free)"))).join(", ");
-const pkgOk = p => { const n = (p.items || []).length, it = pkgItems(p); return (n > 0 || pkServ(p).length > 0) && it.length === n && it.every(x => x.r.price > 0 && (x.r.stock === null || x.r.stock >= x.q)); };
+const pkgOk = p => { const n = (p.items || []).length, it = pkgItems(p); return it.length === n && it.every(x => x.r.price > 0 && (x.r.stock === null || x.r.stock >= x.q)); };
 const addP = p => addToCart(isPkg(p) ? { ...p, includes: pkgText(p) } : p);
 
 /* ---------------- firebase (loaded only when needed) ---------------- */
@@ -498,7 +498,7 @@ function pvDraw() {
   const items = [...pv.it].map(([id, q]) => { const r = byId.get(id); return r ? '<div class="pvl" data-k="i:' + esc(id) + '"><div class="prd-img" data-id="' + esc(id) + '"></div><div><b>' + esc(r.name) + '</b><small>' + (r.brand ? esc(r.brand) + ' &middot; ' : "") + money(r.price) + ' each</small></div><div class="qty"><button type="button" data-pvq="-1" aria-label="Less">&minus;</button><span>' + q + '</span><button type="button" data-pvq="1" aria-label="More"' + (q >= pvCap(r) ? " disabled" : "") + '>+</button></div><b class="pvt">' + money(r.price * q) + '</b><button class="pvx" type="button" data-pvrm aria-label="Remove ' + esc(r.name) + '">&times;</button></div>' : ""; }).join("");
   const svs = pv.sv.map(s => '<div class="pvl svc' + (s.on ? "" : " off") + '" data-k="s:' + s.i + '"><div><b>' + esc(s.l) + '</b><small>' + (s.unit ? (s.n ? money(Math.round(s.unit)) + ' each' : "Service") : "Free") + '</small></div>' +
     (s.n && s.on ? '<div class="qty"><button type="button" data-pvq="-1" aria-label="Less">&minus;</button><span>' + s.q + '</span><button type="button" data-pvq="1" aria-label="More">+</button></div>' : "<span></span>") + '<b class="pvt">' + (s.unit ? money(Math.round(s.unit) * s.q) : "Free") + '</b><button class="pvx" type="button" data-pvrm aria-label="' + (s.on ? "Remove" : "Add back") + '">' + (s.on ? "&times;" : "+") + '</button></div>').join("");
-  $("pvlines").innerHTML = (items + svs) || '<p class="sub">Nothing left in this package. Add items below.</p>';
+  $("pvlines").innerHTML = (items + svs) || '<p class="sub">No item list for this package. Message us on WhatsApp to know what is included, or add items below.</p>';
   const mod = pvMod(), tot = pvTot(), pr = p.price, save = tot - pr;
   $("pvsum").innerHTML = !mod
     ? '<b>Complete package price</b><div class="pvs-p">' + money(pr) + (save > 0 ? '<s>' + money(tot) + '</s>' : "") + '</div>' + (save > 0 ? '<div class="pvs-g">You save ' + money(save) + ' (' + Math.round(save / tot * 100) + '%)</div>' : "") +
